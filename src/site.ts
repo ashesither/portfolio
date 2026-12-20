@@ -3,8 +3,8 @@ export const site = {
 	name: 'Ashe Sither',
 	handle: 'ashesither',
 	role: 'Product designer — UX research, developer tools & data-dense interfaces',
-	location: 'Brooklyn, NY',
-	email: 'hello@yourname.com',
+	location: 'East Village, NY',
+	email: 'hello@ashesither.com',
 	description:
 		'Product designer working on developer tools and data-heavy products. I run research, turn findings into systems, and ship the interface.',
 	bio: [

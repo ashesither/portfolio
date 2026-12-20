@@ -1,7 +1,7 @@
 /** Edit your personal details here — they're used across the whole site. */
 export const site = {
-	name: 'Your Name',
-	handle: 'yourname',
+	name: 'Ashe Sither',
+	handle: 'ashesither',
 	role: 'Product designer — UX research, developer tools & data-dense interfaces',
 	location: 'Brooklyn, NY',
 	email: 'hello@yourname.com',

@@ -1,0 +1,156 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getProjects } from '../../lib/projects';
+
+const projects = await getProjects();
+const tagCounts = Object.entries(
+	projects.flatMap((p) => p.data.tags).reduce<Record<string, number>>((acc, t) => ((acc[t] = (acc[t] ?? 0) + 1), acc), {}),
+).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+---
+
+<Layout title="Work" description="Index of UX research and product design case studies.">
+	<section class="page head">
+		<h1 class="title">Work</h1>
+		<p class="lead">Case studies in UX research, information architecture and product design — mostly developer tools and data-heavy products.</p>
+
+		<div class="filters" role="group" aria-label="Filter by type">
+			<button class="btn" aria-pressed="true" data-filter="all">all <span class="count">{projects.length}</span></button>
+			{
+				tagCounts.map(([tag, count]) => (
+					<button class="btn" aria-pressed="false" data-filter={tag}>
+						{tag} <span class="count">{count}</span>
+					</button>
+				))
+			}
+		</div>
+	</section>
+
+	<section class="page">
+		<table class="index">
+			<thead>
+				<tr>
+					<th scope="col" class="c-year">Year</th>
+					<th scope="col">Case study</th>
+					<th scope="col" class="c-methods">Methods</th>
+					<th scope="col" class="c-role">Role</th>
+				</tr>
+			</thead>
+			<tbody>
+				{
+					projects.map((p) => (
+						<tr data-tags={p.data.tags.join('|')}>
+							<td class="c-year mono muted">{p.data.date.getFullYear()}</td>
+							<td>
+								<a href={`/work/${p.id}`} class="index__title">
+									{p.data.title}
+								</a>
+								<p class="index__summary muted">{p.data.summary}</p>
+								<ul class="tags index__tags">
+									{p.data.tags.map((t) => (
+										<li class="tag">{t}</li>
+									))}
+								</ul>
+							</td>
+							<td class="c-methods">{p.data.methods.join(', ') || '—'}</td>
+							<td class="c-role">{p.data.role ?? '—'}</td>
+						</tr>
+					))
+				}
+			</tbody>
+		</table>
+		<p class="empty muted mono" hidden>No case studies match this filter.</p>
+	</section>
+</Layout>
+
+<script>
+	const buttons = document.querySelectorAll<HTMLButtonElement>('.filters .btn');
+	const rows = document.querySelectorAll<HTMLTableRowElement>('.index tbody tr');
+	const empty = document.querySelector<HTMLElement>('.empty');
+
+	buttons.forEach((btn) =>
+		btn.addEventListener('click', () => {
+			const filter = btn.dataset.filter!;
+			buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+			let shown = 0;
+			rows.forEach((row) => {
+				const match = filter === 'all' || row.dataset.tags!.split('|').includes(filter);
+				row.hidden = !match;
+				if (match) shown++;
+			});
+			if (empty) empty.hidden = shown > 0;
+		}),
+	);
+</script>
+
+<style>
+	.head {
+		padding-block: var(--space-8) var(--space-5);
+	}
+	.head .lead {
+		margin-top: var(--space-3);
+	}
+	.filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+		margin-top: var(--space-6);
+	}
+	.index {
+		width: 100%;
+		font-size: var(--text-sm);
+	}
+	.index th {
+		padding: var(--space-2) var(--space-4) var(--space-2) 0;
+		border-bottom: 1px solid var(--color-line-strong);
+		text-align: left;
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		font-weight: 400;
+		text-transform: uppercase;
+		letter-spacing: var(--tracking-caps);
+		color: var(--color-muted);
+	}
+	.index td {
+		padding: var(--space-4) var(--space-4) var(--space-4) 0;
+		border-bottom: var(--border);
+		vertical-align: top;
+		color: var(--color-ink-2);
+	}
+	.index tr[hidden] {
+		display: none;
+	}
+	.c-year {
+		width: 4.5rem;
+		font-variant-numeric: tabular-nums;
+	}
+	.c-methods {
+		width: 24%;
+	}
+	.c-role {
+		width: 16%;
+	}
+	.index__title {
+		font-size: var(--text-base);
+		font-weight: 600;
+		color: var(--color-ink);
+	}
+	.index__title:hover {
+		color: var(--color-accent);
+	}
+	.index__summary {
+		margin-top: var(--space-1);
+		max-width: 56ch;
+	}
+	.index__tags {
+		margin-top: var(--space-2);
+	}
+	.empty {
+		padding-block: var(--space-5);
+	}
+	@media (max-width: 760px) {
+		.c-methods,
+		.c-role {
+			display: none;
+		}
+	}
+</style>

@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+	items: { src: ImageMetadata; alt: string; caption?: string; size: 'full' | 'half' }[];
+}
+
+const { items } = Astro.props;
+---
+
+{
+	items.length > 0 && (
+		<div class="gallery">
+			{items.map((item) => (
+				<figure class:list={['figure', `gallery__item--${item.size}`]}>
+					<div class="figure__frame">
+						<Image
+							src={item.src}
+							alt={item.alt}
+							widths={[480, 800, 1200, 1600]}
+							sizes={item.size === 'full' ? '(min-width: 1080px) 840px, 100vw' : '(min-width: 1080px) 420px, 100vw'}
+						/>
+					</div>
+					<figcaption class="figure__caption">{item.caption ?? item.alt}</figcaption>
+				</figure>
+			))}
+		</div>
+	)
+}
+
+<style>
+	.gallery {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: var(--space-6) var(--space-4);
+	}
+	.gallery__item--full {
+		grid-column: 1 / -1;
+	}
+	@media (max-width: 640px) {
+		.gallery {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

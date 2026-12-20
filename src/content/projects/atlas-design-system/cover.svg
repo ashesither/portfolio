@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="820" viewBox="0 0 1360 820"><style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif}
+.m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+.bg{fill:#ffffff}.sf{fill:#f6f7f8}.sf2{fill:#eef0f2}.wf{fill:#e3e5e8}
+.ink{fill:#16181d}.ink2{fill:#3b4048}.mu{fill:#687080}.sub{fill:#838b96}.ac{fill:#2f5bea}.acsoft{fill:#2f5bea;fill-opacity:.1}
+.ln{stroke:#e3e5e8;fill:none}.lns{stroke:#c9cdd2;fill:none}.lni{stroke:#16181d;fill:none}.lnm{stroke:#838b96;fill:none}.lna{stroke:#2f5bea;fill:none}
+.inv{fill:#ffffff}
+.h0{fill:#eef2fd}.h1{fill:#c9d5fb}.h2{fill:#94acf6}.h3{fill:#5b80ef}.h4{fill:#2f5bea}.h5{fill:#1d3fb0}
+.hl{fill:#16181d}.hd{fill:#ffffff}
+@media (prefers-color-scheme: dark){
+.bg{fill:#0c0d0f}.sf{fill:#131518}.sf2{fill:#1a1d21}.wf{fill:#24272c}
+.ink{fill:#e7e9ec}.ink2{fill:#b8bdc5}.mu{fill:#8a919c}.sub{fill:#6b7280}.ac{fill:#6d8cf5}.acsoft{fill:#6d8cf5;fill-opacity:.14}
+.ln{stroke:#24272c}.lns{stroke:#353a41}.lni{stroke:#e7e9ec}.lnm{stroke:#6b7280}.lna{stroke:#6d8cf5}
+.inv{fill:#0c0d0f}
+.h0{fill:#161b29}.h1{fill:#1d2a4f}.h2{fill:#2a3f7c}.h3{fill:#4061c4}.h4{fill:#6d8cf5}.h5{fill:#a9bdfb}
+.hl{fill:#e7e9ec}.hd{fill:#0c0d0f}
+}
+</style><rect width="1360" height="820" class="bg"/><rect x="1" y="1" width="1358" height="818" rx="0" class="sf" /><g transform="translate(100 70)"><rect x="0" y="0" width="1160" height="680" rx="8" class="bg" /><rect x="1" y="1" width="1158" height="678" rx="8" class="ln" stroke-width="2"/>
+	<rect x="1" y="1" width="200" height="678" rx="8" class="sf" /><line x1="201" y1="1" x2="201" y2="679" class="ln" stroke-width="2" />
+	<rect x="24" y="28" width="22" height="22" rx="4" class="hl" /><text x="56" y="46" font-size="18" class="ink m" font-weight="600">atlas</text>
+	<rect x="12" y="82" width="178" height="32" rx="6" class="sf2" /><text x="28" y="104" font-size="15" class="ink" >Overview</text><text x="28" y="144" font-size="15" class="mu" >Services</text><text x="28" y="184" font-size="15" class="mu" >Traces</text><text x="28" y="224" font-size="15" class="mu" >Alerts</text><text x="28" y="264" font-size="15" class="mu" >Settings</text>
+	<text x="232" y="54" font-size="22" class="ink" font-weight="600">Overview</text><text x="1136" y="54" font-size="15" class="mu m" text-anchor="end">Last 7 days ▾</text>
+	<rect x="232" y="84" width="290.6666666666667" height="96" rx="6" class="ln" stroke-width="2"/><text x="248" y="114" font-size="14" class="mu" >p95 latency</text><text x="248" y="158" font-size="26" class="ink m" font-weight="600">212 ms</text><rect x="538.6666666666667" y="84" width="290.6666666666667" height="96" rx="6" class="ln" stroke-width="2"/><text x="554.6666666666667" y="114" font-size="14" class="mu" >Error rate</text><text x="554.6666666666667" y="158" font-size="26" class="ink m" font-weight="600">0.42%</text><rect x="845.3333333333334" y="84" width="290.6666666666667" height="96" rx="6" class="ln" stroke-width="2"/><text x="861.3333333333334" y="114" font-size="14" class="mu" >Throughput</text><text x="861.3333333333334" y="158" font-size="26" class="ink m" font-weight="600">1.8k rps</text>
+	<rect x="232" y="200" width="904" height="456" rx="6" class="ln" stroke-width="2"/><text x="248" y="230" font-size="15" class="ink" font-weight="600">Latency by service</text>
+	<line x1="248" y1="270" x2="1120" y2="270" class="ln" stroke-width="1" /><line x1="248" y1="390" x2="1120" y2="390" class="ln" stroke-width="1" /><line x1="248" y1="510" x2="1120" y2="510" class="ln" stroke-width="1" /><line x1="248" y1="630" x2="1120" y2="630" class="ln" stroke-width="1" />
+	<path d="M248 610 L248 337.558704557631 L314.9230769230769 292.5005568642594 L381.8461538461538 387.3610458346547 L448.7692307692308 577.5258012700127 L515.6923076923076 406.4426327171843 L582.6153846153845 296.7409647004709 L649.5384615384615 324.96360328395394 L716.4615384615385 477.83700055092896 L783.3846153846154 496.5375909459866 L850.3076923076923 334.8690138114307 L917.2307692307692 293.19252601298547 L984.1538461538461 391.109230975345 L1051.076923076923 582.5673723639921 L1118 402.4788053321354" class="lna" stroke-width="3" stroke-linejoin="round"/>
+	<path d="M248 620 L248 370 L314.9230769230769 399.3801851463105 L381.8461538461538 480.32744659164644 L448.7692307692308 593.0230715997513 L515.6923076923076 510.12475922868583 L582.6153846153845 417.72553226873595 L649.5384615384615 372.4018008158931 L716.4615384615385 385.2503950502089 L783.3846153846154 453.12553099273316 L850.3076923076923 559.4090081366129 L917.2307692307692 541.9210754888257 L984.1538461538461 439.9192541700976 L1051.076923076923 379.5591312039121 L1118 375.61896982527435" class="lnm" stroke-width="2" stroke-linejoin="round"/></g></svg>
